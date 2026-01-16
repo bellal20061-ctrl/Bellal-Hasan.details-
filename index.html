@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bellal Hasan - Junior Developer Portfolio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #f4f7f9;
+            --card-color: #ffffff;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --accent-color: #3498db;
+            --accent-light: #ecf0f1;
+            --border-color: #e1e5e8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .split-layout-container {
+            display: flex;
+            width: 100%;
+            max-width: 1000px;
+            background: var(--card-color);
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: containerFadeIn 1s 0.2s ease-out forwards;
+        }
+
+        @keyframes containerFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Left Pane - Profile Identity */
+        .left-pane {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 3rem;
+            width: 40%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .left-pane::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: linear-gradient(45deg, rgba(255,255,255,0.05) 25%, transparent 25%), linear-gradient(-45deg, rgba(255,255,255,0.05) 25%, transparent 25%);
+            background-size: 20px 20px;
+        }
+
+        .icon-container {
+            font-size: 6rem;
+            margin-bottom: 1.5rem;
+            transform: scale(0);
+            animation: iconPopIn 0.8s 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes iconPopIn {
+            to { transform: scale(1); }
+        }
+
+        .left-pane h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .left-pane h2 {
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.2rem;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: white;
+            color: var(--accent-color);
+            transform: scale(1.1) rotate(360deg);
+        }
+
+        /* Cascade animation for left pane text */
+        .left-pane h1, .left-pane h2, .social-links {
+            opacity: 0;
+            transform: translateY(15px);
+            animation: cascadeIn 0.7s forwards;
+        }
+        .left-pane h1 { animation-delay: 1.2s; }
+        .left-pane h2 { animation-delay: 1.4s; }
+        .social-links { animation-delay: 1.6s; }
+
+        @keyframes cascadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Right Pane - Details */
+        .right-pane {
+            padding: 3rem;
+            width: 60%;
+            overflow-y: auto;
+        }
+
+        .details-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .details-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+        
+        /* Skills List */
+        .skills-list { list-style: none; margin-bottom: 3rem; }
+        .skills-list li {
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateX(20px);
+            animation: cascadeIn 0.6s forwards;
+        }
+        .skill-name {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        .skill-bar {
+            width: 100%;
+            height: 10px;
+            background-color: var(--accent-light);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .skill-level {
+            height: 100%;
+            width: 0; /* Animated with keyframes */
+            background-color: var(--accent-color);
+            border-radius: 5px;
+            animation: fillBar 1.5s 1s ease-out forwards;
+        }
+        
+        @keyframes fillBar { to { width: 90%; } }
+
+        /* Staggered animation for skills */
+        .skills-list li:nth-child(1) { animation-delay: 1.2s; }
+        .skills-list li:nth-child(2) { animation-delay: 1.3s; }
+        .skills-list li:nth-child(3) { animation-delay: 1.4s; }
+        .skills-list li:nth-child(4) { animation-delay: 1.5s; }
+        .skills-list li:nth-child(5) { animation-delay: 1.6s; }
+        .skills-list li:nth-child(6) { animation-delay: 1.7s; }
+        .skills-list li:nth-child(7) { animation-delay: 1.8s; }
+        .skills-list li:nth-child(8) { animation-delay: 1.9s; }
+
+
+        /* Services List */
+        .services-list { list-style: none; }
+        .services-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            opacity: 0;
+            transform: translateX(20px);
+            animation: cascadeIn 0.6s forwards;
+        }
+        .services-list li i {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+        }
+        
+        /* Staggered animation for services */
+        .services-list li:nth-child(1) { animation-delay: 2.0s; }
+        .services-list li:nth-child(2) { animation-delay: 2.1s; }
+        .services-list li:nth-child(3) { animation-delay: 2.2s; }
+        .services-list li:nth-child(4) { animation-delay: 2.3s; }
+        .services-list li:nth-child(5) { animation-delay: 2.4s; }
+        .services-list li:nth-child(6) { animation-delay: 2.5s; }
+        .services-list li:nth-child(7) { animation-delay: 2.6s; }
+        .services-list li:nth-child(8) { animation-delay: 2.7s; }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .split-layout-container {
+                flex-direction: column;
+            }
+            .left-pane, .right-pane {
+                width: 100%;
+            }
+            .left-pane { padding: 2.5rem; }
+            .right-pane { padding: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="split-layout-container">
+        
+        <!-- Left Pane -->
+        <aside class="left-pane">
+            <div class="icon-container"><i class="fas fa-laptop-code"></i></div>
+            <h1>Bellal Hasan</h1>
+            <h2>Junior Developer</h2>
+            <div class="social-links">
+                <a href="https://t.me/Prime_Bellal" target="_blank" title="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                <a href="https://wa.me/8801604064675" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.facebook.com/Bellal214399" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="mailto:bellal.2006.1@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+        </aside>
+
+        <!-- Right Pane -->
+        <main class="right-pane">
+            <section class="details-section">
+                <h3>Technical Skills</h3>
+                <ul class="skills-list">
+                    <li>
+                        <span class="skill-name">HTML5</span>
+                        <div class="skill-bar"><div class="skill-level"></div></div>
+                    </li>
+                    <li>
+                        <span class="skill-name">CSS3</span>
+                        <div class="skill-bar"><div class="skill-level"></div></div>
+                    </li>
+                    <li>
+                        <span class="skill-name">JavaScript</span>
+                        <div class="skill-bar"><div class="skill-level"></div></div>
+                    </li>
+                    <li>
+                        <span class="skill-name">React</span>
+                        <div class="skill-bar"><div class="skill-level"></div></div>
+                    </li>
+                    <li>
+                        <span class="skill-name">Node.js</span>
+                        <div class="skill-bar"><div class="skill-level"></div></div>
+                    </li>
+                    <li>
+                        <span class="skill-name">Git & GitHub</span>
+                        <div class="skill-bar"><div class="skill-level"></div></div>
+                    </li>
+                    <li>
+                        <span class="skill-name">Responsive Design</span>
+                        <div class="skill-bar"><div class="skill-level"></div></div>
+                    </li>
+                    <li>
+                        <span class="skill-name">UI/UX Principles</span>
+                        <div class="skill-bar"><div class="skill-level"></div></div>
+                    </li>
+                </ul>
+            </section>
+            
+            <section class="details-section">
+                <h3>Services I Offer</h3>
+                <ul class="services-list">
+                    <li><i class="fas fa-check-circle"></i>Website Development</li>
+                    <li><i class="fas fa-check-circle"></i>Landing Pages</li>
+                    <li><i class="fas fa-check-circle"></i>UI/UX Design</li>
+                    <li><i class="fas fa-check-circle"></i>Web Applications</li>
+                    <li><i class="fas fa-check-circle"></i>Responsive Design</li>
+                    <li><i class="fas fa-check-circle"></i>Code Optimization</li>
+                    <li><i class="fas fa-check-circle"></i>Bug Fixing</li>
+                    <li><i class="fas fa-check-circle"></i>Technical Support</li>
+                </ul>
+            </section>
+        </main>
+        
+    </div>
+
+</body>
+</html>
